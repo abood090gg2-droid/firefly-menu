@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIREFLY</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+header{text-align:center;padding:35px;background:#080808;border-bottom:1px solid #b99445}
+h1{color:#d9b45b;font-size:43px;letter-spacing:5px;margin:0}
+header p{color:#aaa;letter-spacing:3px}
+h2{text-align:center;color:#d9b45b;margin:30px 0 15px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:15px;max-width:1100px;margin:auto}
+.card{background:#1c1c1c;border:1px solid #665027;border-radius:15px;overflow:hidden}
+.card img{width:100%;height:175px;object-fit:cover;display:block}
+.info{padding:15px}
+.info h3{margin:0 0 8px}
+.info p{color:#aaa;font-size:14px}
+.price{color:#d9b45b;font-weight:bold}
+button{background:#d9b45b;color:#111;border:0;padding:11px 15px;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:10px}
+button:hover{background:#f0cf7a}
+.cart{background:#1b1b1b;border:1px solid #b99445;border-radius:15px;padding:18px;margin:30px auto;max-width:750px;width:94%}
+.cart h2{margin-top:0}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #444;padding:12px 0}
+.cart-item button{padding:5px 10px;margin:0}
+.total{color:#d9b45b;font-size:20px;font-weight:bold;margin:20px 0}
+.whatsapp{width:100%;background:#25D366;color:white;font-size:17px}
+.empty{text-align:center;color:#aaa;padding:15px}
+footer{text-align:center;color:#888;padding:30px;border-top:1px solid #44371f}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>FIREFLY</h1>
+<p>PREMIUM RESTAURANT MENU</p>
+</header>
+
+<h2>🍔 البرغر</h2>
+<div class="menu">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700">
+<div class="info">
+<h3>Classic Burger</h3>
+<p>برغر كلاسيكي لذيذ</p>
+<span class="price">9,000 د.ع</span><br>
+<button onclick="addToCart('Classic Burger',9000)">أضف إلى السلة</button>
+</div></div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=700">
+<div class="info">
+<h3>Firefly Burger</h3>
+<p>برغر فايرفلاي المميز</p>
+<span class="price">12,000 د.ع</span><br>
+<button onclick="addToCart('Firefly Burger',12000)">أضف إلى السلة</button>
+</div></div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=700">
+<div class="info">
+<h3>Double Burger</h3>
+<p>دبل برغر بطبقتين من اللحم</p>
+<span class="price">14,000 د.ع</span><br>
+<button onclick="addToCart('Double Burger',14000)">أضف إلى السلة</button>
+</div></div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=700">
+<div class="info">
+<h3>Zinger Burger</h3>
+<p>برغر دجاج مقرمش</p>
+<span class="price">10,000 د.ع</span><br>
+<button onclick="addToCart('Zinger Burger',10000)">أضف إلى السلة</button>
+</div></div>
+
+</div>
+
+<h2>🍕 البيتزا</h2>
+<div class="menu">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=700">
+<div class="info">
+<h3>Margherita Pizza</h3>
+<p>بيتزا مارغريتا بالجبن</p>
+<span class="price">10,000 د.ع</span><br>
+<button onclick="addToCart('Margherita Pizza',10000)">أضف إلى السلة</button>
+</div></div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=700">
+<div class="info">
+<h3>Pepperoni Pizza</h3>
+<p>بيتزا بيبروني مميزة</p>
+<span class="price">13,000 د.ع</span><br>
+<button onclick="addToCart('Pepperoni Pizza',13000)">أضف إلى السلة</button>
+</div></div>
+
+</div>
+
+<h2>🍗 الدجاج</h2>
+<div class="menu">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=700">
+<div class="info">
+<h3>Crispy Chicken</h3>
+<p>دجاج مقرمش</p>
+<span class="price">9,000 د.ع</span><br>
+<button onclick="addToCart('Crispy Chicken',9000)">أضف إلى السلة</button>
+</div></div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=700">
+<div class="info">
+<h3>Chicken Strips</h3>
+<p>قطع دجاج مقرمشة</p>
+<span class="price">8,000 د.ع</span><br>
+<button onclick="addToCart('Chicken Strips',8000)">أضف إلى السلة</button>
+</div></div>
+
+</div>
+
+<h2>🍟 المقبلات</h2>
+<div class="menu">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700">
+<div class="info">
+<h3>French Fries</h3>
+<p>بطاطا مقلية</p>
+<span class="price">4,000 د.ع</span><br>
+<button onclick="addToCart('French Fries',4000)">أضف إلى السلة</button>
+</div></div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1518013431117-eb1465fa5752?w=700">
+<div class="info">
+<h3>Cheese Fries</h3>
+<p>بطاطا مع الجبن</p>
+<span class="price">6,000 د.ع</span><br>
+<button onclick="addToCart('Cheese Fries',6000)">أضف إلى السلة</button>
+</div></div>
+
+</div>
+
+<h2>🥤 المشروبات</h2>
+<div class="menu">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd47?w=700">
+<div class="info">
+<h3>Fresh Juice</h3>
+<p>عصير طازج</p>
+<span class="price">4,000 د.ع</span><br>
+<button onclick="addToCart('Fresh Juice',4000)">أضف إلى السلة</button>
+</div></div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=700">
+<div class="info">
+<h3>Iced Coffee</h3>
+<p>قهوة مثلجة</p>
+<span class="price">5,000 د.ع</span><br>
+<button onclick="addToCart('Iced Coffee',5000)">أضف إلى السلة</button>
+</div></div>
+
+</div>
+
+<div class="cart">
+<h2>🛒 سلة الطلبات</h2>
+<div id="cartItems" class="empty">السلة فارغة حالياً</div>
+<div class="total" id="total">المجموع: 0 دينار عراقي</div>
+<button class="whatsapp" onclick="sendWhatsApp()">إرسال الطلب عبر واتساب</button>
+</div>
+
+<footer>
+FIREFLY © 2026
+<p>PREMIUM RESTAURANT EXPERIENCE</p>
+</footer>
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+ let item=cart.find(x=>x.name===name);
+ if(item){
+  item.qty++;
+ }else{
+  cart.push({name:name,price:price,qty:1});
+ }
+ showCart();
+}
+
+function changeQty(name,change){
+ let item=cart.find(x=>x.name===name);
+ if(!item)return;
+ item.qty+=change;
+ if(item.qty<=0){
+  cart=cart.filter(x=>x.name!==name);
+ }
+ showCart();
+}
+
+function showCart(){
+ let area=document.getElementById("cartItems");
+ let total=0;
+
+ if(cart.length===0){
+  area.innerHTML="السلة فارغة حالياً";
+  area.className="empty";
+ }else{
+  area.innerHTML="";
+  area.className="";
+
+  cart.forEach(item=>{
+   total+=item.price*item.qty;
+
+   let div=document.createElement("div");
+   div.className="cart-item";
+
+   let name=document.createElement("span");
+   name.textContent=item.name;
+
+   let controls=document.createElement("div");
+
+   let minus=document.createElement("button");
+   minus.textContent="-";
+   minus.onclick=()=>changeQty(item.name,-1);
+
+   let quantity=document.createElement("span");
+   quantity.textContent=" "+item.qty+" ";
+
+   let plus=document.createElement("button");
+   plus.textContent="+";
+   plus.onclick=()=>changeQty(item.name,1);
+
+   let price=document.createElement("span");
+   price.textContent=(item.price*item.qty).toLocaleString("en-US")+" د.ع";
+
+   controls.append(minus,quantity,plus);
+   div.append(name,controls,price);
+   area.appendChild(div);
+  });
+ }
+
+ document.getElementById("total").textContent=
+ "المجموع: "+total.toLocaleString("en-US")+" دينار عراقي";
+}
+
+function sendWhatsApp(){
+ if(cart.length===0){
+  alert("السلة فارغة! أضف وجبات أولاً");
+  return;
+ }
+
+ let message="طلب جديد من FIREFLY\n";
+ let total=0;
+
+ cart.forEach(item=>{
+  message+="\n"+item.name+" × "+item.qty+
+  " = "+(item.price*item.qty).toLocaleString("en-US")+" د.ع";
+  total+=item.price*item.qty;
+ });
+
+ message+="\n\nالمجموع: "+total.toLocaleString("en-US")+" دينار عراقي";
+
+ let url="https://wa.me/9647737076283?text="+encodeURIComponent(message);
+ window.open(url,"_blank");
+}
+</script>
+
+</body>
+</html>
